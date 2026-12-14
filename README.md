@@ -75,18 +75,24 @@ docker save selytrix-core:1.0.0 | ssh nas "docker load"
 
 ### 2️⃣ SELYTRIX Desktop on Windows 11
 
-**Option A – installer (recommended):**
+**Option A – download the installer (fastest):**
+
+Grab [`SELYTRIX-Setup-x64.exe`](https://github.com/definitelynotmaxx/SELYTRIX/releases/latest)
+from the Releases page and run it. Per-user install, no admin rights, no .NET needed.
+
+**Option B – build it yourself:**
 
 ```powershell
 git clone https://github.com/definitelynotmaxx/SELYTRIX.git
 cd SELYTRIX
 dotnet publish src/Selytrix.Desktop -c Release -r win-x64 --self-contained
+# → src\Selytrix.Desktop\bin\Release\net10.0-windows10.0.19041.0\win-x64\publish\Selytrix.exe
 
-# Optional: single-file setup EXE (requires Inno Setup 6)
+# Optional: single-file setup EXE (requires Inno Setup 6 on PATH)
 iscc deploy/windows/installer.iss        # → dist/SELYTRIX-Setup-x64.exe
 ```
 
-**Option B – run directly from source:**
+**Option C – run directly from source:**
 
 ```powershell
 dotnet run --project src/Selytrix.Desktop
