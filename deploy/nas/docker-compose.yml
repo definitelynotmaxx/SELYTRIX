@@ -1,26 +1,20 @@
-# SELYTRIX Core – Docker Compose deployment (spec PART 15).
+# SELYTRIX Core – one-command deployment.
 #
-# Install on the NAS:
-#   git clone https://github.com/definitelynotmaxx/SELYTRIX.git
-#   cd SELYTRIX/deploy/nas
-#   openssl rand -base64 32 > secrets/master_key.txt && chmod 600 secrets/master_key.txt
-#   mkdir -p data
-#   sudo chown 1000:1000 data secrets/master_key.txt
+# Everything is automatic:
 #   docker compose up -d
+#   docker compose logs -f
+#   cat data/access-token.txt      # token for the Windows clients
 #
-# The client access token appears in ./data/access-token.txt on first start.
+# The master key (data/master.key) and the client access token
+# (data/access-token.txt) are generated automatically on first start and
+# persist in the ./data volume. Nothing else to configure.
 #
-# Update:
-#   git pull && docker compose build && docker compose up -d   (data persists in ./data)
-# Backup:
-#   docker compose stop && cp -a data backups/data-$(date +%F) && docker compose start
+# Update:  git pull && docker compose build && docker compose up -d
+# Backup:  docker compose stop && cp -a data backups/data-$(date +%F) && docker compose start
 #
 # Security notes:
-# - The Core API requires a Bearer access token (auto-generated in data/access-token.txt
-#   on first start, or provided via SELYTRIX_ACCESS_TOKEN). Give this token to the
-#   Windows clients during onboarding ("Advanced Connection Settings").
-# - Only expose the port inside your home network / VPN. Never port-forward it.
-# - Node64 API keys are stored AES-256-GCM encrypted; the master key never enters the database.
+# - The Core API requires the Bearer access token from data/access-token.txt.
+# - Only expose port 8090 inside your home network / VPN. Never port-forward it.
 
 services:
   selytrix-core:
@@ -30,23 +24,19 @@ services:
     image: selytrix-core:1.0.0
     container_name: selytrix-core
     restart: unless-stopped
-    user: "1000:1000"           # no root (adjust to your NAS user; ./data must be writable)
     environment:
       - SELYTRIX_DATA_DIR=/data
-      # Recommended: provide the master key via Docker secret or env (32 bytes, base64):
-      - SELYTRIX_MASTER_KEY_FILE=/run/secrets/selytrix_master_key
       # Optional overrides:
-      # - SELYTRIX_ACCESS_TOKEN=<your shared client token>
+      # - SELYTRIX_ACCESS_TOKEN=<your own client token instead of the generated one>
       # - SELYTRIX_LOG_LEVEL=Information
-      # - SELYTRIX_DISABLE_MDNS=0
-    secrets:
-      - selytrix_master_key
+      # - SELYTRIX_DISABLE_MDNS=1   # if your network blocks UDP 5353
     ports:
-      - "8090:8090"             # bind to the NAS LAN address only if needed; VPN is preferred
+      - "8090:8090"               # bind to the NAS LAN address only if needed; VPN is preferred
     volumes:
       - ./data:/data
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/health"]
+      # bash /dev/tcp probe: no extra packages needed in the runtime image.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8090 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"ok\"' <&3"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -61,7 +51,3 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-
-secrets:
-  selytrix_master_key:
-    file: ./secrets/master_key.txt

@@ -1,17 +1,25 @@
 # Deployment
 
-## SELYTRIX Core (UGREEN NAS)
+## SELYTRIX Core (UGREEN NAS / any Docker host)
 
-See [deploy/nas/README.md](../deploy/nas/README.md) for the complete step-by-step guide
-(directory layout, secrets, start, update, backup/restore, troubleshooting).
+One command, everything automatic:
+
+```bash
+git clone https://github.com/definitelynotmaxx/SELYTRIX.git
+cd SELYTRIX/deploy/nas
+docker compose up -d
+cat data/access-token.txt        # client access token
+```
 
 Key points:
 
-- `docker compose` (v2 syntax), no root container, resource limits, healthcheck,
-  restart policy, only port 8090 exposed to the LAN/VPN.
-- Master key via Docker secret (`secrets/master_key.txt`).
-- Access token for clients generated on first start.
+- `docker compose` (v2 syntax), the image builds itself (multi-stage Dockerfile).
+- Master key (`data/master.key`) and client access token (`data/access-token.txt`)
+  are generated automatically on first start and persist in the `./data` volume.
+- The entrypoint fixes data-directory permissions and drops to a non-root user (`gosu`).
+- Resource limits, healthcheck and restart policy are configured.
 - Monitoring continues when the Windows PC is off – the Core is the poller.
+- Optional: set `SELYTRIX_ACCESS_TOKEN` to define the client token yourself.
 
 ## SELYTRIX Desktop (Windows 11)
 

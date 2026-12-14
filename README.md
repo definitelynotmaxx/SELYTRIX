@@ -24,31 +24,42 @@ Node64  ──(read-only API)──▶  SELYTRIX Core (NAS, Docker)  ──(REST
 
 ### 1️⃣ SELYTRIX Core on your NAS (Docker)
 
+**One command — that's it:**
+
 ```bash
 git clone https://github.com/definitelynotmaxx/SELYTRIX.git
 cd SELYTRIX/deploy/nas
-
-# Master key for secret encryption (once)
-mkdir -p secrets data
-openssl rand -base64 32 > secrets/master_key.txt
-chmod 600 secrets/master_key.txt
-
-# Start – the image is built automatically
 docker compose up -d
-
-# Watch the startup
-docker compose logs -f
 ```
 
-Then grab the **client access token** (generated on first start):
+Everything is set up automatically on first start:
+
+- the image is built,
+- the **master key** for secret encryption is generated (`data/master.key`),
+- the **client access token** is generated (`data/access-token.txt`).
+
+Then grab the **client access token** for step 3:
 
 ```bash
 cat data/access-token.txt
 ```
 
-> The Core API is authenticated: every Windows client needs this token
-> (`SELYTRIX_ACCESS_TOKEN` env var or edit `data/access-token.txt` to set your own).
+> The Core API is authenticated: every Windows client needs this token.
+> Prefer your own token? Set `SELYTRIX_ACCESS_TOKEN` in `docker-compose.yml`.
 > Port **8090** stays inside your LAN/VPN – never port-forward it.
+
+<details>
+<summary>Troubleshooting / maintenance</summary>
+
+```bash
+docker compose logs -f                 # watch startup and sync activity
+git pull && docker compose build && docker compose up -d   # update
+docker compose stop && cp -a data ../backup-$(date +%F)    # backup
+```
+
+If your network blocks UDP 5353 (mDNS), set `SELYTRIX_DISABLE_MDNS=1` in
+`docker-compose.yml` – discovery then falls back to manual address entry.
+</details>
 
 <details>
 <summary>Alternatively: build the image on another machine</summary>
