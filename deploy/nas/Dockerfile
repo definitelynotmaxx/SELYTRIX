@@ -20,7 +20,7 @@ RUN dotnet restore src/Selytrix.Core/Selytrix.Core.csproj
 COPY src/ src/
 RUN dotnet publish src/Selytrix.Core -c Release -o /app/publish /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 
 # gosu lets the entrypoint drop from root to the non-root "app" user.
 RUN apt-get update \
