@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Selytrix.Domain\Selytrix.Domain.csproj" />
+    <ProjectReference Include="..\Selytrix.Contracts\Selytrix.Contracts.csproj" />
+    <ProjectReference Include="..\Selytrix.Infrastructure\Selytrix.Infrastructure.csproj" />
+    <ProjectReference Include="..\Selytrix.Connectors\Selytrix.Connectors.csproj" />
+  </ItemGroup>
+
+</Project>

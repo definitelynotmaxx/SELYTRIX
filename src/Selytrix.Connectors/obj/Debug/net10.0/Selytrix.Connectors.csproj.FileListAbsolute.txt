@@ -1,0 +1,17 @@
+H:\SELYTRIX\src\Selytrix.Connectors\bin\Debug\net10.0\Selytrix.Connectors.deps.json
+H:\SELYTRIX\src\Selytrix.Connectors\bin\Debug\net10.0\Selytrix.Connectors.dll
+H:\SELYTRIX\src\Selytrix.Connectors\bin\Debug\net10.0\Selytrix.Connectors.pdb
+H:\SELYTRIX\src\Selytrix.Connectors\bin\Debug\net10.0\Selytrix.Contracts.dll
+H:\SELYTRIX\src\Selytrix.Connectors\bin\Debug\net10.0\Selytrix.Domain.dll
+H:\SELYTRIX\src\Selytrix.Connectors\bin\Debug\net10.0\Selytrix.Domain.pdb
+H:\SELYTRIX\src\Selytrix.Connectors\bin\Debug\net10.0\Selytrix.Contracts.pdb
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.csproj.AssemblyReference.cache
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.GeneratedMSBuildEditorConfig.editorconfig
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.AssemblyInfoInputs.cache
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.AssemblyInfo.cs
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.csproj.CoreCompileInputs.cache
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.242A5284.Up2Date
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.dll
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\refint\Selytrix.Connectors.dll
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.pdb
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\ref\Selytrix.Connectors.dll

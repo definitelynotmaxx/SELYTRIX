@@ -1,0 +1,15 @@
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructure.csproj.AssemblyReference.cache
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructure.AssemblyInfoInputs.cache
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructure.AssemblyInfo.cs
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructure.csproj.CoreCompileInputs.cache
+H:\SELYTRIX\src\Selytrix.Infrastructure\bin\Debug\net10.0\Selytrix.Infrastructure.deps.json
+H:\SELYTRIX\src\Selytrix.Infrastructure\bin\Debug\net10.0\Selytrix.Infrastructure.dll
+H:\SELYTRIX\src\Selytrix.Infrastructure\bin\Debug\net10.0\Selytrix.Infrastructure.pdb
+H:\SELYTRIX\src\Selytrix.Infrastructure\bin\Debug\net10.0\Selytrix.Domain.dll
+H:\SELYTRIX\src\Selytrix.Infrastructure\bin\Debug\net10.0\Selytrix.Domain.pdb
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.4A62A9F8.Up2Date
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructure.dll
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\refint\Selytrix.Infrastructure.dll
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructure.pdb
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\ref\Selytrix.Infrastructure.dll

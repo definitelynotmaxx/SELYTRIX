@@ -1,0 +1,11 @@
+H:\SELYTRIX\src\Selytrix.Domain\bin\Debug\net10.0\Selytrix.Domain.deps.json
+H:\SELYTRIX\src\Selytrix.Domain\bin\Debug\net10.0\Selytrix.Domain.dll
+H:\SELYTRIX\src\Selytrix.Domain\bin\Debug\net10.0\Selytrix.Domain.pdb
+H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\Selytrix.Domain.GeneratedMSBuildEditorConfig.editorconfig
+H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\Selytrix.Domain.AssemblyInfoInputs.cache
+H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\Selytrix.Domain.AssemblyInfo.cs
+H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\Selytrix.Domain.csproj.CoreCompileInputs.cache
+H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\Selytrix.Domain.dll
+H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\refint\Selytrix.Domain.dll
+H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\Selytrix.Domain.pdb
+H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\ref\Selytrix.Domain.dll

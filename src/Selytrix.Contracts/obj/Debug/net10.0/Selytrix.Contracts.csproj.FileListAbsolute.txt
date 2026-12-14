@@ -1,0 +1,15 @@
+H:\SELYTRIX\src\Selytrix.Contracts\bin\Debug\net10.0\Selytrix.Contracts.deps.json
+H:\SELYTRIX\src\Selytrix.Contracts\bin\Debug\net10.0\Selytrix.Contracts.dll
+H:\SELYTRIX\src\Selytrix.Contracts\bin\Debug\net10.0\Selytrix.Contracts.pdb
+H:\SELYTRIX\src\Selytrix.Contracts\bin\Debug\net10.0\Selytrix.Domain.dll
+H:\SELYTRIX\src\Selytrix.Contracts\bin\Debug\net10.0\Selytrix.Domain.pdb
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.csproj.AssemblyReference.cache
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.AssemblyInfoInputs.cache
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.AssemblyInfo.cs
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.csproj.CoreCompileInputs.cache
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.9825BE55.Up2Date
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.dll
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\refint\Selytrix.Contracts.dll
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.pdb
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\ref\Selytrix.Contracts.dll

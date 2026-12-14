@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Selytrix.Connectors/Selytrix.Connectors.csproj" />
+    <Project Path="src/Selytrix.Contracts/Selytrix.Contracts.csproj" />
+    <Project Path="src/Selytrix.Core/Selytrix.Core.csproj" />
+    <Project Path="src/Selytrix.Domain/Selytrix.Domain.csproj" />
+    <Project Path="src/Selytrix.Infrastructure/Selytrix.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Connector.Tests/Connector.Tests.csproj" />
+    <Project Path="tests/Core.Tests/Core.Tests.csproj" />
+    <Project Path="tests/Domain.Tests/Domain.Tests.csproj" />
+  </Folder>
+</Solution>

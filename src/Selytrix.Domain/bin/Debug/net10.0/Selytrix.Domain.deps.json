@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Selytrix.Domain/1.0.0": {
+        "runtime": {
+          "Selytrix.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Selytrix.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
