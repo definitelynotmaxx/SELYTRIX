@@ -49,6 +49,7 @@
           "targetAlias": "net10.0",
           "centralPackageVersions": {
             "coverlet.collector": "6.0.4",
+            "Microsoft.AspNetCore.SignalR.Client": "10.0.16",
             "Microsoft.EntityFrameworkCore": "10.0.16",
             "Microsoft.EntityFrameworkCore.Design": "10.0.16",
             "Microsoft.EntityFrameworkCore.Sqlite": "10.0.16",
@@ -57,8 +58,10 @@
             "Microsoft.Extensions.Http": "10.0.16",
             "Microsoft.Extensions.Logging.Abstractions": "10.0.16",
             "Microsoft.NET.Test.Sdk": "18.0.1",
-            "Microsoft.WindowsAppSDK": "1.8.250907003",
+            "Microsoft.Windows.SDK.BuildTools": "10.0.28000.3231",
+            "Microsoft.WindowsAppSDK": "2.7.2",
             "Moq": "4.21.0",
+            "System.Drawing.Common": "9.0.10",
             "xunit": "2.9.3",
             "xunit.runner.visualstudio": "3.1.5"
           },
@@ -417,6 +420,7 @@
           },
           "centralPackageVersions": {
             "coverlet.collector": "6.0.4",
+            "Microsoft.AspNetCore.SignalR.Client": "10.0.16",
             "Microsoft.EntityFrameworkCore": "10.0.16",
             "Microsoft.EntityFrameworkCore.Design": "10.0.16",
             "Microsoft.EntityFrameworkCore.Sqlite": "10.0.16",
@@ -425,8 +429,10 @@
             "Microsoft.Extensions.Http": "10.0.16",
             "Microsoft.Extensions.Logging.Abstractions": "10.0.16",
             "Microsoft.NET.Test.Sdk": "18.0.1",
-            "Microsoft.WindowsAppSDK": "1.8.250907003",
+            "Microsoft.Windows.SDK.BuildTools": "10.0.28000.3231",
+            "Microsoft.WindowsAppSDK": "2.7.2",
             "Moq": "4.21.0",
+            "System.Drawing.Common": "9.0.10",
             "xunit": "2.9.3",
             "xunit.runner.visualstudio": "3.1.5"
           },

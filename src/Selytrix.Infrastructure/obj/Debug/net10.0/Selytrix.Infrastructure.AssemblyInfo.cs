@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Selytrix.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2df7aa9cb899723dbd1430c2c89b9e0a1578a62e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7873c709a805f93ad4af18ba096a6ec641f2b3ec")]
 [assembly: System.Reflection.AssemblyProductAttribute("Selytrix.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Selytrix.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

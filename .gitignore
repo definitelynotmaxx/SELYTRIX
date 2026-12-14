@@ -1,0 +1,15 @@
+bin/
+obj/
+dist/
+data/
+*.user
+*.suo
+.vs/
+appsettings.Development.json
+*.db
+*.db-shm
+*.db-wal
+*.key
+access-token.txt
+secrets/
+.dotnet/

@@ -1,0 +1,64 @@
+# SELYTRIX Core – Docker Compose deployment for the UGREEN NAS (spec PART 15).
+#
+# Directory layout (create next to this file):
+#   zyrqalis/
+#   ├── docker-compose.yml
+#   ├── config/
+#   ├── data/
+#   ├── secrets/
+#   │   └── master_key.txt      # `openssl rand -base64 32`
+#   ├── logs/
+#   └── backups/
+#
+# Start:   docker compose up -d
+# Update:  docker compose pull && docker compose up -d   (data persists in ./data)
+# Backup:  docker compose stop && cp -a data backups/data-$(date +%F) && docker compose start
+# Logs:    docker compose logs -f
+#
+# Security notes:
+# - The Core API requires a Bearer access token (auto-generated in data/access-token.txt
+#   on first start, or provided via SELYTRIX_ACCESS_TOKEN). Give this token to the
+#   Windows clients during onboarding ("Advanced Connection Settings").
+# - Only expose the port inside your home network / VPN. Never port-forward it.
+# - Node64 API keys are stored AES-256-GCM encrypted; the master key never enters the database.
+
+services:
+  selytrix-core:
+    image: ghcr.io/selytrix/core:1.0.0
+    container_name: selytrix-core
+    restart: unless-stopped
+    user: "1000:1000"           # no root (adjust to your NAS user)
+    environment:
+      - SELYTRIX_DATA_DIR=/data
+      # Recommended: provide the master key via Docker secret or env (32 bytes, base64):
+      - SELYTRIX_MASTER_KEY_FILE=/run/secrets/selytrix_master_key
+      # Optional overrides:
+      # - SELYTRIX_ACCESS_TOKEN=<your shared client token>
+      # - SELYTRIX_LOG_LEVEL=Information
+      # - SELYTRIX_DISABLE_MDNS=0
+    secrets:
+      - selytrix_master_key
+    ports:
+      - "8090:8090"             # bind to the NAS LAN address only if needed; VPN is preferred
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+secrets:
+  selytrix_master_key:
+    file: ./secrets/master_key.txt
