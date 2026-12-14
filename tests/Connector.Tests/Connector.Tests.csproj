@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Selytrix.Connectors\Selytrix.Connectors.csproj" />
+    <ProjectReference Include="..\..\src\Selytrix.Core\Selytrix.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

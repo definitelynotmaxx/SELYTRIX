@@ -34,14 +34,15 @@ builder.Logging.SetMinimumLevel(
 
 // ---- DI ------------------------------------------------------------------
 builder.Services.AddSingleton(new CoreSettingsStore(dataDirectory));
-builder.Services.AddSingleton(new MasterKeyProvider(
-    builder.Logging.Services.BuildServiceProvider().GetRequiredService<ILogger<MasterKeyProvider>>(), dataDirectory));
+builder.Services.AddSingleton(sp => new MasterKeyProvider(
+    sp.GetRequiredService<ILogger<MasterKeyProvider>>(), dataDirectory));
 builder.Services.AddSingleton<IMasterKeyProvider>(sp => sp.GetRequiredService<MasterKeyProvider>());
 builder.Services.AddSingleton<ISecretProtector, AesGcmSecretProtector>();
-builder.Services.AddSingleton<CoreAccessToken>();
+builder.Services.AddSingleton(sp => new CoreAccessToken(
+    sp.GetRequiredService<ILogger<CoreAccessToken>>(), dataDirectory));
 builder.Services.AddSingleton<MonitoringState>();
 builder.Services.AddSingleton<StatisticsService>();
-builder.Services.AddSingleton<OverviewService>();
+builder.Services.AddScoped<OverviewService>(); // uses the scoped event repository
 builder.Services.AddCoreAuth();
 
 builder.Services.AddDbContext<SelytrixDbContext>(options =>

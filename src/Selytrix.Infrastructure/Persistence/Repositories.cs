@@ -14,7 +14,9 @@ public class EfEventRepository(SelytrixDbContext db) : IEventRepository
         _db.Events.FirstOrDefaultAsync(e => e.DeduplicationKey == deduplicationKey && e.Status != EventStatus.Resolved, ct);
 
     public Task<EventEntity?> FindLatestByDeduplicationKeyAsync(string deduplicationKey, CancellationToken ct = default) =>
-        _db.Events.OrderByDescending(e => e.LastSeenAt).FirstOrDefaultAsync(e => e.DeduplicationKey == deduplicationKey, ct);
+        _db.Events.Where(e => e.DeduplicationKey == deduplicationKey)
+            .ToListAsync(ct)
+            .ContinueWith(t => t.Result.OrderByDescending(e => e.LastSeenAt).FirstOrDefault(), ct);
 
     public async Task AddAsync(EventEntity evt, CancellationToken ct = default)
     {
@@ -30,30 +32,35 @@ public class EfEventRepository(SelytrixDbContext db) : IEventRepository
 
     public async Task<IReadOnlyList<EventEntity>> QueryAsync(EventQuery query, CancellationToken ct = default)
     {
-        var q = _db.Events.AsNoTracking().AsQueryable();
+        var q = _db.Events.AsQueryable(); // tracked: the event engine mutates and saves these rows
         if (query.Status is { } status) q = q.Where(e => e.Status == status);
         if (query.OpenOnly) q = q.Where(e => e.Status != EventStatus.Resolved);
         if (query.Severity is { } sev) q = q.Where(e => e.Severity == sev);
         if (query.Category is { } cat) q = q.Where(e => e.Category == cat);
         if (query.ResourceId is { } rid) q = q.Where(e => e.ResourceId == rid);
 
-        var result = await q
+        // SQLite cannot ORDER BY DateTimeOffset: bound the rows in SQL, sort in memory.
+        var rows = await q.Take(Math.Clamp(query.Skip + query.Take, 1, 2000)).ToListAsync(ct);
+        var sorted = rows
             .OrderBy(e => e.Severity)
             .ThenByDescending(e => e.LastSeenAt)
             .Skip(query.Skip)
             .Take(Math.Clamp(query.Take, 1, 500))
-            .ToListAsync(ct);
-        return result;
+            .ToList();
+        return sorted;
     }
 
     public Task<EventEntity?> GetAsync(Guid id, CancellationToken ct = default) =>
         _db.Events.FirstOrDefaultAsync(e => e.Id == id, ct);
 
-    public async Task<IReadOnlyList<EventHistoryEntry>> GetHistoryAsync(Guid eventId, CancellationToken ct = default) =>
-        await _db.EventHistory.AsNoTracking()
+    public async Task<IReadOnlyList<EventHistoryEntry>> GetHistoryAsync(Guid eventId, CancellationToken ct = default)
+    {
+        // SQLite cannot ORDER BY DateTimeOffset: fetch and sort in memory.
+        var rows = await _db.EventHistory.AsNoTracking()
             .Where(h => h.EventId == eventId)
-            .OrderBy(h => h.ChangedAt)
             .ToListAsync(ct);
+        return rows.OrderBy(h => h.ChangedAt).ToList();
+    }
 
     public Task<int> CountOpenBySeverityAsync(Severity severity, CancellationToken ct = default) =>
         _db.Events.CountAsync(e => e.Severity == severity && e.Status != EventStatus.Resolved, ct);
@@ -107,12 +114,12 @@ public class EfMetricRepository(SelytrixDbContext db) : IMetricRepository
 
     public async Task<IReadOnlyList<MetricSnapshot>> GetLatestPerMetricAsync(DateTimeOffset since, CancellationToken ct = default)
     {
-        // Latest value per (MetricName, ResourceId) since the given time.
+        // SQLite cannot ORDER BY DateTimeOffset: fetch and sort in memory.
         var rows = await _db.MetricSnapshots.AsNoTracking()
             .Where(m => m.RecordedAt >= since)
-            .OrderByDescending(m => m.RecordedAt)
             .ToListAsync(ct);
         return rows
+            .OrderByDescending(m => m.RecordedAt)
             .GroupBy(m => (m.MetricName, m.ResourceId))
             .Select(g => g.First())
             .ToList();
@@ -121,9 +128,9 @@ public class EfMetricRepository(SelytrixDbContext db) : IMetricRepository
     public Task<DateTimeOffset?> GetLatestRecordedAtAsync(string metricName, CancellationToken ct = default) =>
         _db.MetricSnapshots
             .Where(m => m.MetricName == metricName)
-            .OrderByDescending(m => m.RecordedAt)
             .Select(m => (DateTimeOffset?)m.RecordedAt)
-            .FirstOrDefaultAsync(ct);
+            .ToListAsync(ct)
+            .ContinueWith(t => (DateTimeOffset?)t.Result.OrderByDescending(x => x).FirstOrDefault(), ct);
 
     public Task<int> DeleteOlderThanAsync(DateTimeOffset cutoff, CancellationToken ct = default) =>
         _db.MetricSnapshots.Where(m => m.RecordedAt < cutoff).ExecuteDeleteAsync(ct);
