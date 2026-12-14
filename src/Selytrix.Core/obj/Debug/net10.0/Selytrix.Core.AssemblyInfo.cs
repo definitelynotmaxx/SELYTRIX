@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Selytrix.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7873c709a805f93ad4af18ba096a6ec641f2b3ec")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6d026853f8ec8dcb8b8da0a09b8aaae379adc872")]
 [assembly: System.Reflection.AssemblyProductAttribute("Selytrix.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Selytrix.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

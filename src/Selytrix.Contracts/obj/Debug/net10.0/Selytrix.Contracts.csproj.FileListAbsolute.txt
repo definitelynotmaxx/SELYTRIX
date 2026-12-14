@@ -13,3 +13,4 @@ H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.dll
 H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\refint\Selytrix.Contracts.dll
 H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.pdb
 H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\ref\Selytrix.Contracts.dll
+H:\SELYTRIX\src\Selytrix.Contracts\obj\Debug\net10.0\Selytrix.Contracts.sourcelink.json

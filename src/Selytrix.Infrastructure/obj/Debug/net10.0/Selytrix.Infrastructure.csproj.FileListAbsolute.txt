@@ -13,3 +13,4 @@ H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructur
 H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\refint\Selytrix.Infrastructure.dll
 H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructure.pdb
 H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\ref\Selytrix.Infrastructure.dll
+H:\SELYTRIX\src\Selytrix.Infrastructure\obj\Debug\net10.0\Selytrix.Infrastructure.sourcelink.json

@@ -150,3 +150,4 @@ H:\SELYTRIX\src\Selytrix.Core\obj\Debug\net10.0\refint\Selytrix.Core.dll
 H:\SELYTRIX\src\Selytrix.Core\obj\Debug\net10.0\Selytrix.Core.pdb
 H:\SELYTRIX\src\Selytrix.Core\obj\Debug\net10.0\Selytrix.Core.genruntimeconfig.cache
 H:\SELYTRIX\src\Selytrix.Core\obj\Debug\net10.0\ref\Selytrix.Core.dll
+H:\SELYTRIX\src\Selytrix.Core\obj\Debug\net10.0\Selytrix.Core.sourcelink.json

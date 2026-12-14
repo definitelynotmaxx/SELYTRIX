@@ -336,6 +336,13 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.Logger.LogInformation("SELYTRIX Core {Version} starting. Data directory: {Data}", version, dataDirectory);
+
+// Eagerly materialize the master key (data/master.key) and the client access token
+// (data/access-token.txt) on first start, so both files exist right after deployment
+// without any manual setup.
+_ = app.Services.GetRequiredService<IMasterKeyProvider>().GetMasterKey();
+_ = app.Services.GetRequiredService<CoreAccessToken>().GetToken();
+
 app.Run();
 
 /// <summary>Applies persisted Node64 configuration to the connector when the Core starts.</summary>

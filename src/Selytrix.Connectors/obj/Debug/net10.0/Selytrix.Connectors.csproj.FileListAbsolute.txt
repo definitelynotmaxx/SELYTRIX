@@ -15,3 +15,4 @@ H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.dll
 H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\refint\Selytrix.Connectors.dll
 H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.pdb
 H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\ref\Selytrix.Connectors.dll
+H:\SELYTRIX\src\Selytrix.Connectors\obj\Debug\net10.0\Selytrix.Connectors.sourcelink.json

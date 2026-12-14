@@ -9,3 +9,4 @@ H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\Selytrix.Domain.dll
 H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\refint\Selytrix.Domain.dll
 H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\Selytrix.Domain.pdb
 H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\ref\Selytrix.Domain.dll
+H:\SELYTRIX\src\Selytrix.Domain\obj\Debug\net10.0\Selytrix.Domain.sourcelink.json
