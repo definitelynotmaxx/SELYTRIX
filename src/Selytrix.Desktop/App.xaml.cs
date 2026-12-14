@@ -45,6 +45,7 @@ public partial class App : Application
 
     protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
+        InstallCrashLogging();
         _settings = new DesktopSettingsStore();
         _core = new CoreClient(_settings);
         _chill = new ChillModeRotator(_settings);
@@ -172,5 +173,29 @@ public partial class App : Application
     {
         _tray?.Dispose();
         Environment.Exit(0);
+    }
+
+    /// <summary>Writes unhandled exceptions to %APPDATA%\Selytrix\crash.log (PART 11: Protokollierung).</summary>
+    private void InstallCrashLogging()
+    {
+        void Log(string source, Exception? ex)
+        {
+            try
+            {
+                var dir = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Selytrix");
+                Directory.CreateDirectory(dir);
+                File.AppendAllText(
+                    Path.Combine(dir, "crash.log"),
+                    $"[{DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss}] {source}: {ex}{Environment.NewLine}{Environment.NewLine}");
+            }
+            catch (IOException)
+            {
+            }
+        }
+
+        this.UnhandledException += (_, e) => Log("XAML", e.Exception);
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => Log("AppDomain", e.ExceptionObject as Exception);
+        TaskScheduler.UnobservedTaskException += (_, e) => Log("Task", e.Exception);
     }
 }

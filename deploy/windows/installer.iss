@@ -2,7 +2,7 @@
 ; Build: publish the desktop app self-contained, then compile this script with ISCC.
 
 #define AppName "SELYTRIX"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define AppPublisher "SELYTRIX"
 #define AppExeName "Selytrix.exe"
 

@@ -138,6 +138,10 @@ public sealed class TrayIconService : IDisposable
     private bool _added;
     private Icon? _currentIcon;
 
+    // GC anchor: native code keeps calling this delegate for the lifetime of the process.
+    // Without a managed reference the GC collects it and the next message crashes (FailFast).
+    private readonly WndProcDelegate _wndProcDelegate;
+
     /// <summary>Raised when the user selects a context-menu entry (index shown in <see cref="MenuItems"/>).</summary>
     public event Action<int>? MenuSelected;
     /// <summary>Raised on left click: open the popup (PART 8.3).</summary>
@@ -155,7 +159,8 @@ public sealed class TrayIconService : IDisposable
 
     public TrayIconService()
     {
-        _messageWindowProc = Marshal.GetFunctionPointerForDelegate<WndProcDelegate>(OnWndProc);
+        _wndProcDelegate = OnWndProc;
+        _messageWindowProc = Marshal.GetFunctionPointerForDelegate(_wndProcDelegate);
         RegisterWindowClass(_className, _messageWindowProc);
         _window = CreateWindowEx(0x08000000 /*WS_EX_NOACTIVATE*/, _className, "SELYTRIX", 0, 0, 0, 0, 0, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
 
