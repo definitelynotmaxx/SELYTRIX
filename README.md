@@ -1,197 +1,151 @@
 # SELYTRIX
 
+**Your infrastructure. In sight.**
+
 ![GitHub stars](https://img.shields.io/github/stars/definitelynotmaxx/SELYTRIX?style=for-the-badge&logo=github) ![GitHub forks](https://img.shields.io/github/forks/definitelynotmaxx/SELYTRIX?style=for-the-badge&logo=github) ![GitHub issues](https://img.shields.io/github/issues/definitelynotmaxx/SELYTRIX?style=for-the-badge&logo=github) ![Last commit](https://img.shields.io/github/last-commit/definitelynotmaxx/SELYTRIX?style=for-the-badge&logo=github)
+
+SELYTRIX is a personal infrastructure assistant for Windows 11: your [Node64](https://node64.de)
+monitoring data (**Healthchecks** + **Monitor64**) lives in your Windows taskbar as a
+configurable status pill – powered by a self-hosted core that runs on your NAS in Docker.
+
+```
+Node64  ──(read-only API)──▶  SELYTRIX Core (NAS, Docker)  ──(REST + SignalR)──▶  SELYTRIX Desktop (Windows 11)
+```
+
+## ✅ Requirements
+
+| Component | Runs on | Needs |
+|---|---|---|
+| **SELYTRIX Core** | your NAS / any Docker host | Docker + Docker Compose v2 |
+| **SELYTRIX Desktop** | Windows 11 (x64) | .NET 10 SDK *only to build* – the finished app is self-contained |
+| **Node64** | your network | an existing installation with an API key (read-only user recommended) |
+
+## 🚀 Installation
+
+### 1️⃣ SELYTRIX Core on your NAS (Docker)
+
+```bash
+git clone https://github.com/definitelynotmaxx/SELYTRIX.git
+cd SELYTRIX/deploy/nas
+
+# Master key for secret encryption (once)
+mkdir -p secrets data
+openssl rand -base64 32 > secrets/master_key.txt
+chmod 600 secrets/master_key.txt
+
+# Start – the image is built automatically
+docker compose up -d
+
+# Watch the startup
+docker compose logs -f
+```
+
+Then grab the **client access token** (generated on first start):
+
+```bash
+cat data/access-token.txt
+```
+
+> The Core API is authenticated: every Windows client needs this token
+> (`SELYTRIX_ACCESS_TOKEN` env var or edit `data/access-token.txt` to set your own).
+> Port **8090** stays inside your LAN/VPN – never port-forward it.
+
+<details>
+<summary>Alternatively: build the image on another machine</summary>
+
+```bash
+git clone https://github.com/definitelynotmaxx/SELYTRIX.git
+cd SELYTRIX
+docker build -t selytrix-core:1.0.0 -f deploy/nas/Dockerfile .
+docker save selytrix-core:1.0.0 | ssh nas "docker load"
+# then run deploy/nas/docker-compose.yml on the NAS (remove the build: section)
+```
+</details>
+
+### 2️⃣ SELYTRIX Desktop on Windows 11
+
+**Option A – installer (recommended):**
+
+```powershell
+git clone https://github.com/definitelynotmaxx/SELYTRIX.git
+cd SELYTRIX
+dotnet publish src/Selytrix.Desktop -c Release -r win-x64 --self-contained
+
+# Optional: single-file setup EXE (requires Inno Setup 6)
+iscc deploy/windows/installer.iss        # → dist/SELYTRIX-Setup-x64.exe
+```
+
+**Option B – run directly from source:**
+
+```powershell
+dotnet run --project src/Selytrix.Desktop
+```
+
+### 3️⃣ Onboarding (once)
+
+1. **Welcome** → `Get Started`
+2. **Find Core** – automatic discovery via mDNS, or enter `http://<NAS-IP>:8090`
+   manually plus the **access token** from step 1
+3. **Connect Node64** – Node64 URL (e.g. `http://node64.lan:8080`) and API key,
+   SELYTRIX tests the connection and reads the installed Node64 version + modules
+4. **Modules** – activate Healthchecks / Monitor64
+5. **Chill mode** – choose what the status pill shows permanently
+6. **Done** – the tray icon and status pill appear with live data 🎉
 
 ## 📑 Table of Contents
 
-- [Description](#description)
-- [Tech Stack](#tech-stack)
-- [Quick Start](#quick-start)
-- [Available Scripts](#available-scripts)
-- [Project Structure](#project-structure)
-- [Development Setup](#development-setup)
-- [Contributors](#contributors)
-- [Contributing](#contributing)
-
-## 📝 Description
-
-SELYTRIX — a software project built with .NET, Docker.
+- [Requirements](#-requirements)
+- [Installation](#-installation)
+- [Tech Stack](#%EF%B8%8F-tech-stack)
+- [Development Setup](#%EF%B8%8F-development-setup)
+- [Project Structure](#-project-structure)
+- [Documentation](#-documentation)
+- [Contributors](#-contributors)
+- [Contributing](#-contributing)
 
 ## 🛠️ Tech Stack
 
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET%2010-512BD4?style=for-the-badge&logo=dotnet&logoColor=white) ![WinUI 3](https://img.shields.io/badge/WinUI%203-0078D4?style=for-the-badge&logo=windows&logoColor=white) ![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Node64](https://img.shields.io/badge/Node64-56D6F5?style=for-the-badge&logo=serverfault&logoColor=white)
 
-## ⚡ Quick Start
+## 🛠️ Development Setup
 
 ```bash
+# Build everything
+dotnet build Selytrix.slnx
 
-# 1. Clone the repository
-git clone https://github.com/definitelynotmaxx/SELYTRIX.git
+# Run all tests (28)
+dotnet test
 
-# Restore and run
-dotnet restore && dotnet run
+# Run the Core locally (Windows/Linux/macOS)
+$env:SELYTRIX_DATA_DIR = "$PWD/data"      # bash: export SELYTRIX_DATA_DIR=$PWD/data
+dotnet run --project src/Selytrix.Core --urls http://127.0.0.1:8090
+cat data/access-token.txt                  # token for clients
 ```
-
-## 🚀 Available Scripts
-
-- **run** — `dotnet run`
-- **test** — `dotnet test`
 
 ## 📁 Project Structure
 
 ```
-.
-├── Directory.Build.props
-├── Directory.Packages.props
-├── Selytrix.slnx
-├── assets
-│   └── branding
-│       └── app-icon-placeholder.png
-├── deploy
-│   ├── nas
-│   │   └── docker-compose.yml
-│   └── windows
-│       └── installer.iss
-├── docs
-│   ├── API.md
-│   ├── ARCHITECTURE.md
-│   ├── CHANGELOG.md
-│   ├── DATABASE.md
-│   ├── DEPLOYMENT.md
-│   ├── DESIGN.md
-│   ├── NODE64.md
-│   ├── PRD.md
-│   └── SECURITY.md
-├── dotnet-tools.json
-├── src
-│   ├── Selytrix.Connectors
-│   │   ├── GlobalUsings.cs
-│   │   ├── Node64
-│   │   │   ├── Api
-│   │   │   │   ├── Node64ApiException.cs
-│   │   │   │   └── Node64Transport.cs
-│   │   │   ├── Healthchecks
-│   │   │   │   └── HealthchecksConnector.cs
-│   │   │   ├── Mapping
-│   │   │   │   └── JsonTolerant.cs
-│   │   │   ├── Models
-│   │   │   │   └── NormalizedModels.cs
-│   │   │   ├── Monitor64
-│   │   │   │   └── Monitor64Connector.cs
-│   │   │   ├── Node64ClientOptions.cs
-│   │   │   ├── Node64Connector.cs
-│   │   │   └── Node64OpenApiAnalyzer.cs
-│   │   ├── Selytrix.Connectors.csproj
-│   │   └── ServiceCollectionExtensions.cs
-│   ├── Selytrix.Contracts
-│   │   ├── Api
-│   │   │   └── ApiContracts.cs
-│   │   ├── Events
-│   │   │   └── EventContracts.cs
-│   │   ├── Selytrix.Contracts.csproj
-│   │   └── Statistics
-│   │       └── StatisticsContracts.cs
-│   ├── Selytrix.Core
-│   │   ├── BackgroundJobs
-│   │   │   └── Node64SyncService.cs
-│   │   ├── Configuration
-│   │   │   └── CoreSettings.cs
-│   │   ├── Events
-│   │   │   └── EventEngine.cs
-│   │   ├── GlobalUsings.cs
-│   │   ├── Monitoring
-│   │   │   ├── MonitoringState.cs
-│   │   │   └── OverviewService.cs
-│   │   ├── Program.cs
-│   │   ├── Properties
-│   │   │   └── launchSettings.json
-│   │   ├── Realtime
-│   │   │   ├── MdnsAnnouncer.cs
-│   │   │   └── UpdatesHub.cs
-│   │   ├── Security
-│   │   │   ├── CoreAccessToken.cs
-│   │   │   └── CoreAuthHandler.cs
-│   │   ├── Selytrix.Core.csproj
-│   │   ├── appsettings.Development.json
-│   │   └── appsettings.json
-│   ├── Selytrix.Desktop
-│   │   ├── App.xaml
-│   │   ├── App.xaml.cs
-│   │   ├── Assets
-│   │   │   └── Branding
-│   │   │       ├── app-icon-placeholder.ico
-│   │   │       ├── app-icon-placeholder.png
-│   │   │       └── splash-placeholder.png
-│   │   ├── ChillMode
-│   │   │   └── ChillModeRotator.cs
-│   │   ├── Notifications
-│   │   │   └── NotificationService.cs
-│   │   ├── Onboarding
-│   │   │   └── OnboardingWindow.cs
-│   │   ├── Popup
-│   │   │   └── PopupWindow.cs
-│   │   ├── Selytrix.Desktop.csproj
-│   │   ├── Services
-│   │   │   ├── CoreClient.cs
-│   │   │   ├── DesktopServices.cs
-│   │   │   ├── DesktopSettings.cs
-│   │   │   └── MdnsDiscovery.cs
-│   │   ├── Settings
-│   │   │   └── SettingsWindow.cs
-│   │   ├── StatusPill
-│   │   │   └── StatusPillWindow.cs
-│   │   ├── Tray
-│   │   │   └── TrayIconService.cs
-│   │   ├── UiHelpers.cs
-│   │   └── app.manifest
-│   ├── Selytrix.Domain
-│   │   ├── Entities
-│   │   │   └── Entities.cs
-│   │   ├── Enums
-│   │   │   └── Enums.cs
-│   │   ├── Interfaces
-│   │   │   ├── ISecretProtector.cs
-│   │   │   └── Interfaces.cs
-│   │   ├── Models
-│   │   │   └── Models.cs
-│   │   └── Selytrix.Domain.csproj
-│   └── Selytrix.Infrastructure
-│       ├── Encryption
-│       │   └── SecretProtection.cs
-│       ├── Persistence
-│       │   ├── Migrations
-│       │   │   ├── 20261214162746_Initial.Designer.cs
-│       │   │   ├── 20261214162746_Initial.cs
-│       │   │   └── SelytrixDbContextModelSnapshot.cs
-│       │   ├── Repositories.cs
-│       │   ├── SelytrixDbContext.cs
-│       │   └── SelytrixDbContextFactory.cs
-│       └── Selytrix.Infrastructure.csproj
-└── tests
-    ├── Connector.Tests
-    │   ├── Connector.Tests.csproj
-    │   ├── HealthchecksMappingTests.cs
-    │   ├── Monitor64MappingTests.cs
-    │   └── UnitTest1.cs
-    ├── Core.Tests
-    │   ├── Core.Tests.csproj
-    │   ├── EventEngineTests.cs
-    │   └── UnitTest1.cs
-    └── Domain.Tests
-        ├── Domain.Tests.csproj
-        ├── SecretProtectionTests.cs
-        └── UnitTest1.cs
+SELYTRIX/
+├── src/
+│   ├── Selytrix.Desktop        # WinUI 3 client: tray, status pill, popup, chill mode
+│   ├── Selytrix.Core           # ASP.NET Core: API v1, SignalR, event engine, sync
+│   ├── Selytrix.Connectors     # Node64 read-only connector + OpenAPI evaluation
+│   ├── Selytrix.Domain         # Entities, enums, interfaces
+│   ├── Selytrix.Contracts      # Shared DTOs (REST + SignalR)
+│   └── Selytrix.Infrastructure # EF Core/SQLite, AES-256-GCM secret encryption
+├── tests/                      # xUnit: mapping, event engine, crypto
+├── deploy/
+│   ├── nas/                    # docker-compose.yml + Dockerfile
+│   └── windows/installer.iss   # Inno Setup → SELYTRIX-Setup-x64.exe
+├── docs/                       # Architecture, API, Node64, Security, Design
+└── assets/branding/            # Placeholder branding
 ```
 
-## 🛠️ Development Setup
+## 📚 Documentation
 
-### Docker
-1. `docker build -t my-app .`
-2. `docker run -p 3000:3000 my-app`
-
-### .NET
-1. Install the [.NET SDK](https://dotnet.microsoft.com/)
-2. `dotnet restore && dotnet run`
+- [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Node64 integration](docs/NODE64.md)
+- [Security](docs/SECURITY.md) · [Database](docs/DATABASE.md) · [Design](docs/DESIGN.md)
+- [Deployment](docs/DEPLOYMENT.md) · [Changelog](docs/CHANGELOG.md)
 
 ## 👥 Contributors
 

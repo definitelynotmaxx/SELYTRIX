@@ -1,19 +1,19 @@
-# SELYTRIX Core – Docker Compose deployment for the UGREEN NAS (spec PART 15).
+# SELYTRIX Core – Docker Compose deployment (spec PART 15).
 #
-# Directory layout (create next to this file):
-#   zyrqalis/
-#   ├── docker-compose.yml
-#   ├── config/
-#   ├── data/
-#   ├── secrets/
-#   │   └── master_key.txt      # `openssl rand -base64 32`
-#   ├── logs/
-#   └── backups/
+# Install on the NAS:
+#   git clone https://github.com/definitelynotmaxx/SELYTRIX.git
+#   cd SELYTRIX/deploy/nas
+#   openssl rand -base64 32 > secrets/master_key.txt && chmod 600 secrets/master_key.txt
+#   mkdir -p data
+#   sudo chown 1000:1000 data secrets/master_key.txt
+#   docker compose up -d
 #
-# Start:   docker compose up -d
-# Update:  docker compose pull && docker compose up -d   (data persists in ./data)
-# Backup:  docker compose stop && cp -a data backups/data-$(date +%F) && docker compose start
-# Logs:    docker compose logs -f
+# The client access token appears in ./data/access-token.txt on first start.
+#
+# Update:
+#   git pull && docker compose build && docker compose up -d   (data persists in ./data)
+# Backup:
+#   docker compose stop && cp -a data backups/data-$(date +%F) && docker compose start
 #
 # Security notes:
 # - The Core API requires a Bearer access token (auto-generated in data/access-token.txt
@@ -24,10 +24,13 @@
 
 services:
   selytrix-core:
-    image: ghcr.io/selytrix/core:1.0.0
+    build:
+      context: ../..
+      dockerfile: deploy/nas/Dockerfile
+    image: selytrix-core:1.0.0
     container_name: selytrix-core
     restart: unless-stopped
-    user: "1000:1000"           # no root (adjust to your NAS user)
+    user: "1000:1000"           # no root (adjust to your NAS user; ./data must be writable)
     environment:
       - SELYTRIX_DATA_DIR=/data
       # Recommended: provide the master key via Docker secret or env (32 bytes, base64):
